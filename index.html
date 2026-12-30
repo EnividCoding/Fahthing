@@ -3,24 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>พื้นที่ของฟ้า ♡</title>
+  <title>Nithisit ♡ Fah</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-1: #fff1f5;
-      --bg-2: #fff7ed;
-      --bg-3: #f3e8ff;
-      --card: rgba(255, 255, 255, 0.82);
-      --border: rgba(255, 255, 255, 0.9);
-      --accent: #ec5b87;
-      --accent-2: #ff9a8b;
-      --accent-soft: #ffe4ec;
-      --text: #3d2c33;
-      --muted: #7d656f;
-      --shadow: 0 18px 45px rgba(236, 91, 135, 0.14);
+      --bg-1: #fff5f7;
+      --bg-2: #fff8f0;
+      --bg-3: #f5f0ff;
+      --card: rgba(255, 255, 255, 0.86);
+      --border: rgba(255, 255, 255, 0.95);
+      --pink: #ec658b;
+      --pink-soft: #ffe5ee;
+      --blue: #5b8def;
+      --blue-soft: #e8f0ff;
+      --text: #3a2d33;
+      --muted: #7c6870;
+      --shadow: 0 14px 36px rgba(236, 101, 139, 0.12);
     }
 
     * {
@@ -29,26 +30,22 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       font-family: 'Prompt', sans-serif;
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.65;
       min-height: 100vh;
       background:
-        radial-gradient(circle at 12% 18%, #ffd6e5 0%, transparent 42%),
-        radial-gradient(circle at 88% 12%, #ffe8d6 0%, transparent 40%),
-        radial-gradient(circle at 75% 88%, #ebd8ff 0%, transparent 42%),
-        linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+        radial-gradient(circle at 10% 10%, #ffdbe7 0%, transparent 40%),
+        radial-gradient(circle at 90% 15%, #dceaff 0%, transparent 38%),
+        radial-gradient(circle at 80% 90%, #ffebd8 0%, transparent 40%),
+        linear-gradient(145deg, var(--bg-1), var(--bg-2), var(--bg-3));
       background-attachment: fixed;
-      padding: 28px 16px 80px;
+      padding: 24px 14px 64px;
       overflow-x: hidden;
     }
 
-    /* หัวใจลอยพื้นหลัง */
+    /* หัวใจลอยพื้นหลังเบาๆ */
     .floating-bg {
       position: fixed;
       inset: 0;
@@ -59,439 +56,350 @@
 
     .bg-heart {
       position: absolute;
-      bottom: -40px;
-      color: rgba(236, 91, 135, 0.22);
+      bottom: -36px;
+      color: rgba(236, 101, 139, 0.18);
       animation: floatUp linear infinite;
       user-select: none;
     }
 
     @keyframes floatUp {
-      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
       15% { opacity: 1; }
-      85% { opacity: 0.9; }
-      100% { transform: translateY(-115vh) rotate(25deg) scale(1.15); opacity: 0; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(-112vh) scale(1.1); opacity: 0; }
     }
 
-    .container {
+    /* กรอบทรงหน้า Bio */
+    .wrap {
       position: relative;
       z-index: 1;
-      max-width: 860px;
+      max-width: 520px;
       margin: 0 auto;
     }
 
-    /* แอนิเมชันตอนเลื่อนหน้าจอ */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* การ์ดกระจกใส */
     .card {
       background: var(--card);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1.5px solid var(--border);
-      border-radius: 28px;
-      padding: 32px 26px;
+      border-radius: 26px;
+      padding: 24px 20px;
       box-shadow: var(--shadow);
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
 
-    /* ส่วนโปรไฟล์ด้านบน */
+    /* ส่วนหัวรูปคู่ */
     .hero {
       text-align: center;
-      padding: 46px 26px 38px;
-      position: relative;
-      overflow: hidden;
+      padding: 32px 20px 26px;
     }
 
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: -60px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 320px;
-      height: 140px;
-      background: radial-gradient(circle, rgba(236, 91, 135, 0.18), transparent 70%);
-      pointer-events: none;
-    }
-
-    .avatar-ring {
-      display: inline-block;
-      padding: 6px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #ff7eb3, #ff9a8b, #c084fc);
-      box-shadow: 0 12px 30px rgba(236, 91, 135, 0.3);
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid #ffd8e5;
+      color: var(--pink);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 4px 14px;
+      border-radius: 999px;
       margin-bottom: 18px;
-      transition: transform 0.35s ease;
     }
 
-    .avatar-ring:hover {
-      transform: scale(1.05) rotate(2deg);
+    .couple-avatars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .avatar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ring {
+      padding: 4px;
+      border-radius: 50%;
+      box-shadow: 0 8px 20px rgba(60, 40, 50, 0.14);
+      transition: transform 0.3s ease;
+    }
+
+    .ring:hover {
+      transform: scale(1.06);
+    }
+
+    .ring.me {
+      background: linear-gradient(135deg, #6ba3ff, #a3c4ff);
+    }
+
+    .ring.fah {
+      background: linear-gradient(135deg, #ff7aa8, #ffb3c6);
     }
 
     .avatar {
       display: block;
-      width: 158px;
-      height: 158px;
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
       object-fit: cover;
-      border: 4px solid #fff;
-      background: var(--accent-soft);
+      border: 3px solid #fff;
+      background: #fff;
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: linear-gradient(135deg, #ffe3ec, #ffedd5);
-      color: var(--accent);
-      font-size: 0.85rem;
+    .avatar-name {
+      font-family: 'Kanit', sans-serif;
+      font-size: 0.92rem;
       font-weight: 500;
-      padding: 5px 16px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 12px rgba(236, 91, 135, 0.1);
+      color: var(--text);
+    }
+
+    .heart-beat {
+      font-size: 1.55rem;
+      color: var(--pink);
+      animation: beat 1.25s ease-in-out infinite;
+      margin-top: -18px;
+      user-select: none;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.22); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.16); }
+      70% { transform: scale(1); }
     }
 
     h1 {
       font-family: 'Kanit', sans-serif;
-      font-size: 2.2rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, #3d2c33, #c9446e);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 8px;
+      font-size: 1.55rem;
+      font-weight: 600;
+      margin-bottom: 4px;
     }
 
-    .subtitle {
+    .bio-desc {
+      font-size: 0.9rem;
       color: var(--muted);
-      max-width: 520px;
-      margin: 0 auto 26px;
-      font-size: 0.98rem;
+      margin-bottom: 20px;
     }
 
-    /* ตัวนับเวลาเรียลไทม์ */
-    .live-counter {
+    /* ตัวนับเวลาแบบสด */
+    .counter-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      max-width: 500px;
-      margin: 0 auto 18px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
     .time-box {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid #ffd8e4;
-      border-radius: 18px;
-      padding: 14px 8px;
-      box-shadow: 0 6px 16px rgba(236, 91, 135, 0.08);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #ffe0eb;
+      border-radius: 16px;
+      padding: 10px 4px;
     }
 
     .time-box strong {
       display: block;
       font-family: 'Kanit', sans-serif;
-      font-size: 1.65rem;
-      color: var(--accent);
+      font-size: 1.35rem;
+      color: var(--pink);
       line-height: 1.15;
     }
 
     .time-box span {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       color: var(--muted);
     }
 
-    .birthday-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #fff;
-      border: 1px dashed #f5b3c7;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      color: var(--text);
-      margin-top: 6px;
+    .since-note {
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
-    .birthday-pill strong {
-      color: var(--accent);
-    }
-
-    /* หัวข้อส่วนต่างๆ */
-    h2 {
+    /* การ์ดข้อมูลคู่ 2 ฝั่ง */
+    .section-title {
       font-family: 'Kanit', sans-serif;
-      font-size: 1.4rem;
+      font-size: 1.12rem;
       font-weight: 600;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
+      gap: 8px;
+    }
+
+    .duo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    h2 .icon {
+    .person-box {
+      border-radius: 18px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .person-box.me {
+      background: var(--blue-soft);
+      border: 1px solid #d5e4ff;
+    }
+
+    .person-box.fah {
+      background: var(--pink-soft);
+      border: 1px solid #ffd1e0;
+    }
+
+    .person-role {
+      font-size: 0.72rem;
+      font-weight: 500;
+      opacity: 0.75;
+      margin-bottom: 2px;
+    }
+
+    .person-name {
+      font-family: 'Kanit', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .person-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .bday-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      background: var(--accent-soft);
-      font-size: 1.15rem;
-    }
-
-    /* ข้อมูลส่วนตัว */
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 14px;
-    }
-
-    .info-item {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid #ffe0ea;
-      border-radius: 18px;
-      padding: 16px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .info-item:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 22px rgba(236, 91, 135, 0.12);
-    }
-
-    .info-item .label {
+      width: 100%;
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px dashed #f5b3c9;
       font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .info-item .value {
-      font-weight: 500;
-      font-size: 1rem;
-    }
-
-    /* สุ่มคำหวาน */
-    .quote-card {
-      text-align: center;
-      background: linear-gradient(135deg, rgba(255, 238, 244, 0.92), rgba(255, 245, 235, 0.92));
-    }
-
-    #quote-text {
-      font-size: 1.08rem;
-      font-weight: 500;
       color: var(--text);
-      min-height: 54px;
+    }
+
+    .bday-badge strong {
+      color: var(--pink);
+      margin: 0 3px;
+    }
+
+    /* ปุ่มลิงก์และลูกเล่นสไตล์ Bio */
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bio-btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 8px 12px;
-      transition: opacity 0.25s ease;
-    }
-
-    /* ไทม์ไลน์ */
-    .timeline {
-      border-left: 3px solid #ffd4e2;
-      padding-left: 22px;
-      margin-left: 8px;
-    }
-
-    .timeline-item {
-      position: relative;
-      margin-bottom: 22px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid #ffe6ee;
-      border-radius: 16px;
-      padding: 14px 18px;
-      transition: transform 0.25s ease;
-    }
-
-    .timeline-item:hover {
-      transform: translateX(4px);
-    }
-
-    .timeline-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      left: -31px;
-      top: 20px;
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #ec5b87, #ff9a8b);
-      border: 3px solid #fff;
-      box-shadow: 0 0 0 3px #ffd4e2;
-    }
-
-    .timeline-date {
-      font-size: 0.82rem;
-      color: var(--accent);
-      font-weight: 500;
-    }
-
-    .timeline-title {
-      font-weight: 600;
-      font-size: 1rem;
-      margin: 2px 0;
-    }
-
-    .timeline-desc {
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    /* แกลเลอรีรูปภาพ */
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-    }
-
-    .photo-card {
-      background: #fff;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid #ffe4ec;
-      box-shadow: 0 8px 20px rgba(61, 44, 51, 0.06);
-      cursor: pointer;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .photo-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 14px 28px rgba(236, 91, 135, 0.18);
-    }
-
-    .photo-card img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.45s ease;
-    }
-
-    .photo-card:hover img {
-      transform: scale(1.06);
-    }
-
-    .photo-caption {
-      padding: 12px 14px;
-      font-size: 0.88rem;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    /* ปุ่มต่างๆ */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: linear-gradient(135deg, #ec5b87, #ff85a2);
-      color: #fff;
-      border: none;
-      padding: 12px 26px;
-      border-radius: 999px;
-      font-family: 'Prompt', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 500;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(236, 91, 135, 0.32);
+      justify-content: space-between;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn:hover {
+    .bio-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(236, 91, 135, 0.38);
     }
 
-    .btn:active {
-      transform: scale(0.97);
+    .bio-btn:active {
+      transform: scale(0.98);
     }
 
-    .btn-soft {
+    .bio-btn.primary {
+      background: linear-gradient(135deg, #ec658b, #ff8fb1);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(236, 101, 139, 0.28);
+    }
+
+    .bio-btn.soft {
       background: #fff;
-      color: var(--accent);
-      border: 1.5px solid #f7b8cc;
-      box-shadow: 0 4px 12px rgba(236, 91, 135, 0.1);
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    /* ซองจดหมายลับ */
-    .note-box {
-      text-align: center;
-    }
-
-    #secret-note {
-      margin-top: 18px;
-      padding: 20px 22px;
-      background: linear-gradient(135deg, #ffeef4, #fff6ed);
-      border: 1px solid #ffd4e2;
-      border-radius: 20px;
       color: var(--text);
+      border: 1px solid #ffdbe7;
+      box-shadow: 0 4px 12px rgba(60, 40, 50, 0.05);
+    }
+
+    .hug-pill {
+      background: var(--pink-soft);
+      color: var(--pink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .reveal-box {
       display: none;
-      font-size: 0.98rem;
-      animation: popIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fff0f5, #fff7ee);
+      border: 1px solid #ffd8e5;
+      font-size: 0.88rem;
+      text-align: center;
+      animation: popIn 0.3s ease;
     }
 
     @keyframes popIn {
-      from { opacity: 0; transform: scale(0.92) translateY(8px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+      from { opacity: 0; transform: translateY(6px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .hug-counter {
-      margin-top: 14px;
-      font-size: 0.88rem;
-      color: var(--muted);
+    /* แกลเลอรีรูปคู่แบบกะทัดรัด */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
 
-    .hug-counter strong {
-      color: var(--accent);
+    .photo-tile {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      background: var(--pink-soft);
+      cursor: pointer;
     }
 
-    /* หัวใจพุ่งตอนกดปุ่ม */
-    .burst-heart {
-      position: fixed;
-      font-size: 1.4rem;
-      pointer-events: none;
-      z-index: 999;
-      animation: burst 1s ease-out forwards;
+    .photo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
     }
 
-    @keyframes burst {
-      0% { transform: translate(0, 0) scale(0.7); opacity: 1; }
-      100% { transform: translate(var(--tx), var(--ty)) scale(1.3); opacity: 0; }
+    .photo-tile:hover img {
+      transform: scale(1.07);
     }
 
     /* Lightbox ซูมรูป */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(35, 22, 28, 0.78);
+      background: rgba(30, 20, 25, 0.78);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
       z-index: 1000;
     }
 
@@ -499,76 +407,104 @@
       display: flex;
     }
 
-    .lightbox-inner {
-      max-width: 560px;
+    .lightbox-card {
+      max-width: 460px;
       width: 100%;
       background: #fff;
-      border-radius: 24px;
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      animation: popIn 0.3s ease;
+      animation: popIn 0.25s ease;
     }
 
-    .lightbox-inner img {
+    .lightbox-card img {
       width: 100%;
       max-height: 70vh;
       object-fit: cover;
       display: block;
     }
 
-    .lightbox-caption {
-      padding: 14px 18px;
+    .lightbox-cap {
+      padding: 12px 16px;
       text-align: center;
-      color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* หัวใจพุ่งตอนกดปุ่ม */
+    .burst-heart {
+      position: fixed;
+      font-size: 1.25rem;
+      pointer-events: none;
+      z-index: 999;
+      animation: burst 0.9s ease-out forwards;
+    }
+
+    @keyframes burst {
+      0% { transform: translate(0, 0) scale(0.7); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.25); opacity: 0; }
     }
 
     footer {
       text-align: center;
-      font-size: 0.86rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 12px;
+      margin-top: 8px;
     }
 
-    @media (max-width: 520px) {
-      h1 { font-size: 1.7rem; }
-      .card { padding: 24px 18px; }
-      .live-counter { gap: 8px; }
-      .time-box { padding: 10px 4px; }
-      .time-box strong { font-size: 1.35rem; }
-      .avatar { width: 136px; height: 136px; }
+    @media (max-width: 390px) {
+      .avatar { width: 82px; height: 82px; }
+      .duo-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <!-- พื้นหลังหัวใจลอย -->
   <div class="floating-bg" id="floating-bg"></div>
 
-  <div class="container">
-    <!-- 1. โปรไฟล์ + ตัวนับเวลาเรียลไทม์ -->
-    <section class="card hero reveal">
-      <div class="avatar-ring">
-        <img
-          src="img/สกรีนช็อต 2026-10-11 120938.png"
-          alt="รูปโปรไฟล์ของฟ้า"
-          class="avatar"
-          onerror="this.src='https://placehold.co/320x320/ffe4ec/ec5b87?text=Fah+%E2%99%A1'"
-        >
-      </div>
-      <div><span class="badge">✨ My Favorite Person</span></div>
-      <h1>ฟ้า (ทิวาวัลค์ ไชยคำ)</h1>
-      <p class="subtitle">
-        ขอบคุณที่เข้ามาเป็นรอยยิ้มในทุกๆ วัน พื้นที่เล็กๆ นี้ตั้งใจทำไว้เก็บความทรงจำและเรื่องน่ารักๆ ของเราไว้ดูด้วยกันนานๆ นะ
-      </p>
+  <main class="wrap">
+    <!-- 1. การ์ดหัวรูปคู่ -->
+    <section class="card hero">
+      <div class="status-pill">● In a relationship since 12 Sep 2026</div>
 
-      <div class="live-counter" aria-label="เวลาที่คบกัน">
+      <div class="couple-avatars">
+        <div class="avatar-wrap">
+          <div class="ring me">
+            <!-- เปลี่ยนเป็นรูปคุณได้ที่ img/me-profile.jpg -->
+            <img
+              src="img/me-profile.jpg"
+              alt="รูปนิฐิสิทธิ"
+              class="avatar"
+              onerror="this.src='https://placehold.co/240x240/e8f0ff/5b8def?text=Me'"
+            >
+          </div>
+          <span class="avatar-name">นิฐิสิทธิ</span>
+        </div>
+
+        <div class="heart-beat" aria-hidden="true">♥</div>
+
+        <div class="avatar-wrap">
+          <div class="ring fah">
+            <img
+              src="img/fah-profile.jpg"
+              alt="รูปฟ้า"
+              class="avatar"
+              onerror="this.src='https://placehold.co/240x240/ffe5ee/ec658b?text=Fah'"
+            >
+          </div>
+          <span class="avatar-name">ฟ้า</span>
+        </div>
+      </div>
+
+      <h1>นิฐิสิทธิ ♡ ฟ้า</h1>
+      <p class="bio-desc">พื้นที่เล็กๆ เก็บความทรงจำและเรื่องน่ารักๆ ของเราสองคน</p>
+
+      <div class="counter-grid" aria-label="เวลาที่คบกัน">
         <div class="time-box">
           <strong id="days-count">109</strong>
           <span>วัน</span>
         </div>
         <div class="time-box">
           <strong id="hours-count">00</strong>
-          <span>ชั่วโมง</span>
+          <span>ชม.</span>
         </div>
         <div class="time-box">
           <strong id="minutes-count">00</strong>
@@ -576,263 +512,197 @@
         </div>
         <div class="time-box">
           <strong id="seconds-count">00</strong>
-          <span>วินาที</span>
+          <span>วิ</span>
         </div>
       </div>
 
-      <div class="birthday-pill" id="birthday-countdown">
-        🎂 วันเกิดฟ้า: <strong>13 มกราคม 2553</strong>
+      <div class="since-note">คบกันมาตั้งแต่ 12 กันยายน 2026</div>
+    </section>
+
+    <!-- 2. ข้อมูลคู่เรา -->
+    <section class="card">
+      <div class="section-title">🌷 Couple Profile</div>
+      <div class="duo-grid">
+        <div class="person-box me">
+          <div class="person-role">Boyfriend</div>
+          <div class="person-name">นิฐิสิทธิ<br>แสงเทียน</div>
+          <div class="person-meta">คนคอยดูแล & ซัพพอร์ต</div>
+        </div>
+        <div class="person-box fah">
+          <div class="person-role">Girlfriend</div>
+          <div class="person-name">ฟ้า<br>ทิวาวัลค์ ไชยคำ</div>
+          <div class="person-meta">เกิด 13 ม.ค. 2553</div>
+        </div>
+      </div>
+
+      <div class="bday-badge" id="birthday-countdown">
+        🎂 วันเกิดฟ้า: <strong>13 มกราคม</strong>
       </div>
     </section>
 
-    <!-- 2. ข้อมูลส่วนตัว -->
-    <section class="card reveal">
-      <h2><span class="icon">🌷</span> About Fah</h2>
-      <div class="info-grid">
-        <div class="info-item">
-          <div class="label">ชื่อเล่น / ชื่อจริง</div>
-          <div class="value">ฟ้า · ทิวาวัลค์ ไชยคำ</div>
+    <!-- 3. ปุ่มลูกเล่นสไตล์หน้า Bio -->
+    <section class="card">
+      <div class="section-title">✨ Quick Menu</div>
+      <div class="btn-stack">
+        <button class="bio-btn primary" onclick="toggleNote(event)">
+          <span>💌 เปิดอ่านข้อความถึงฟ้า</span>
+          <span id="note-arrow">เปิด</span>
+        </button>
+        <div class="reveal-box" id="secret-note">
+          ขอบคุณที่เข้ามาเป็นรอยยิ้มในทุกๆ วันนะฟ้า ดูแลสุขภาพและพักผ่อนเยอะๆ อยู่ด้วยกันไปนานๆ เลยนะ ♡
         </div>
-        <div class="info-item">
-          <div class="label">วันเกิด</div>
-          <div class="value">13 มกราคม 2553</div>
-        </div>
-        <div class="info-item">
-          <div class="label">ของกินที่ชอบ</div>
-          <div class="value">ขนมทุกชนิด</div>
-        </div>
-        <div class="info-item">
-          <div class="label">สีที่ชอบ</div>
-          <div class="value">สีชมพู, สีครีม</div>
-        </div>
+
+        <button class="bio-btn soft" onclick="nextQuote(event)">
+          <span>💬 สุ่มข้อความน่ารักๆ วันนี้</span>
+          <span>สุ่ม</span>
+        </button>
+        <div class="reveal-box" id="quote-box"></div>
+
+        <button class="bio-btn soft" onclick="sendHug(event)">
+          <span>🤗 ส่งกอดให้กันสักที</span>
+          <span class="hug-pill"><span id="hug-count">0</span> กอด</span>
+        </button>
       </div>
     </section>
 
-    <!-- 3. สุ่มข้อความน่ารักๆ -->
-    <section class="card quote-card reveal">
-      <h2><span class="icon">💬</span> สุ่มข้อความถึงฟ้า</h2>
-      <p id="quote-text">“กดปุ่มด้านล่างเพื่อสุ่มข้อความดีๆ ที่อยากบอกวันนี้”</p>
-      <div class="btn-row">
-        <button class="btn" onclick="nextQuote(event)">สุ่มข้อความใหม่ ✨</button>
-      </div>
-    </section>
-
-    <!-- 4. ไทม์ไลน์ความทรงจำ -->
-    <section class="card reveal">
-      <h2><span class="icon">📖</span> Our Timeline</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-date">วันแรกที่เจอกัน</div>
-          <div class="timeline-title">20 กรกฎาคม 2026 </div>
-          <div class="timeline-desc">ตกหลุมรักจูดจ๋วยตั้งแต่วันนั้นเยยย</div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-date">วันที่เริ่มคบกัน</div>
-          <div class="timeline-title">13 กันยายน 2026 วันอาทิตย์ 9:00ม </div>
-          <div class="timeline-desc">จุดเริ่มต้นของความทรงจำดีๆ ที่อยากเก็บไว้ดูด้วยกันตลอดไป</div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-date">วันนี้และต่อๆ ไป</div>
-          <div class="timeline-title">ยังคอยซัพพอร์ตกันเสมอ</div>
-          <div class="timeline-desc">ไม่ว่าวันไหนจะเหนื่อย ก็ขอให้รู้ว่ายังมีคนนี้อยู่ข้างๆ คอยให้กำลังใจเสมอนะ</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. แกลเลอรีรูปภาพ (กดซูมได้) -->
-    <section class="card reveal">
-      <h2><span class="icon">📸</span> Photo Gallery</h2>
+    <!-- 4. แกลเลอรีรูปคู่ (แตะดูรูปใหญ่ได้) -->
+    <section class="card">
+      <div class="section-title">📸 Our Memories</div>
       <div class="gallery">
-        <div class="photo-card" onclick="openLightbox(this)">
-          <img src="img/สกรีนช็อต 2026-12-30 122054.png" alt="รูปที่ 1" onerror="this.src='https://placehold.co/400x400/ffe4ec/ec5b87?text=Memory+1'">
-          <div class="photo-caption">รูปโปรดที่ดูกี่ทีก็ยิ้ม</div>
+        <div class="photo-tile" onclick="openLightbox(this)" data-caption="รูปโปรดของเรา">
+          <img src="img/fah-profile.jpg" alt="ความทรงจำที่ 1" onerror="this.src='https://placehold.co/300x300/ffe5ee/ec658b?text=Photo+1'">
         </div>
-        <div class="photo-card" onclick="openLightbox(this)">
-          <img src="https://placehold.co/400x400/fff0e6/d98a6c?text=Memory+2" alt="รูปที่ 2">
-          <div class="photo-caption">วันกินของอร่อยด้วยกัน</div>
+        <div class="photo-tile" onclick="openLightbox(this)" data-caption="วันที่ยิ้มด้วยกัน">
+          <img src="img/me-profile.jpg" alt="ความทรงจำที่ 2" onerror="this.src='https://placehold.co/300x300/e8f0ff/5b8def?text=Photo+2'">
         </div>
-        <div class="photo-card" onclick="openLightbox(this)">
-          <img src="https://placehold.co/400x400/f3e8fd/9b72cf?text=Memory+3" alt="รูปที่ 3">
-          <div class="photo-caption">ทริปความทรงจำของเรา</div>
+        <div class="photo-tile" onclick="openLightbox(this)" data-caption="โมเมนต์ดีๆ ที่อยากเก็บไว้">
+          <img src="https://placehold.co/300x300/f5eaff/9b72cf?text=Our+Pic" alt="ความทรงจำที่ 3">
         </div>
-      </div>
-    </section>
-
-    <!-- 6. ข้อความลับ + ปุ่มส่งกอด -->
-    <section class="card note-box reveal">
-      <h2><span class="icon">💌</span> A Little Note</h2>
-      <div class="btn-row">
-        <button class="btn" id="note-btn" onclick="toggleNote(event)">เปิดอ่านจดหมายลับ</button>
-        <button class="btn btn-soft" onclick="sendHug(event)">ส่งกอดให้ฟ้า 🤗</button>
-      </div>
-      <div id="secret-note">
-        ดูแลสุขภาพด้วยนะ พักผ่อนเยอะๆ กินของอร่อยๆ ด้วยล่ะ ขอบคุณที่เป็นเธอในเวอร์ชันที่น่ารักที่สุดเสมอเลยนะฟ้า ♡
-      </div>
-      <div class="hug-counter">
-        ส่งกอดไปแล้วทั้งหมด <strong id="hug-count">0</strong> ครั้ง
       </div>
     </section>
 
     <footer>
-      Made with care for Fah ♡
+      Made with love · Nithisit & Fah ♡
     </footer>
-  </div>
+  </main>
 
-  <!-- หน้าต่างซูมรูปภาพ -->
+  <!-- ซูมรูป -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <div class="lightbox-inner" onclick="event.stopPropagation()">
-      <img id="lightbox-img" src="" alt="รูปภาพขยาย">
-      <div class="lightbox-caption" id="lightbox-caption"></div>
+    <div class="lightbox-card" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="รูปขยาย">
+      <div class="lightbox-cap" id="lightbox-cap"></div>
     </div>
   </div>
 
   <script>
-    // 1. ตั้งค่าวันที่เริ่มคบกัน (12 กันยายน 2026)
+    // ตัวนับเวลาคบกัน (12 กันยายน 2026)
     const startDate = new Date('2026-09-12T00:00:00');
-
     function updateCounter() {
       const now = new Date();
       const diff = Math.max(0, now - startDate);
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
-
-      document.getElementById('days-count').textContent = days;
-      document.getElementById('hours-count').textContent = String(hours).padStart(2, '0');
-      document.getElementById('minutes-count').textContent = String(minutes).padStart(2, '0');
-      document.getElementById('seconds-count').textContent = String(seconds).padStart(2, '0');
+      document.getElementById('days-count').textContent = Math.floor(diff / 86400000);
+      document.getElementById('hours-count').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('minutes-count').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('seconds-count').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
     }
-
     updateCounter();
     setInterval(updateCounter, 1000);
 
-    // 2. นับถอยหลังวันเกิด (13 มกราคม)
+    // นับถอยหลังวันเกิดฟ้า (13 มกราคม)
     function updateBirthday() {
       const now = new Date();
-      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      let nextBday = new Date(now.getFullYear(), 0, 13); // 0 = มกราคม
-      if (nextBday < todayMidnight) {
-        nextBday = new Date(now.getFullYear() + 1, 0, 13);
-      }
-      const daysLeft = Math.round((nextBday - todayMidnight) / (1000 * 60 * 60 * 24));
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      let nextBday = new Date(now.getFullYear(), 0, 13);
+      if (nextBday < today) nextBday = new Date(now.getFullYear() + 1, 0, 13);
+      const daysLeft = Math.round((nextBday - today) / 86400000);
       const el = document.getElementById('birthday-countdown');
       if (daysLeft === 0) {
-        el.innerHTML = '🎉 <strong>สุขสันต์วันเกิดนะฟ้า!</strong> ขอให้มีความสุขมากๆ นะ';
+        el.innerHTML = '🎉 <strong>สุขสันต์วันเกิดนะฟ้า!</strong> มีความสุขมากๆ นะ';
       } else {
-        el.innerHTML = `🎂 อีก <strong>${daysLeft} วัน</strong> จะถึงวันเกิดฟ้า (13 มกราคม)`;
+        el.innerHTML = `🎂 อีก <strong>${daysLeft} วัน</strong> ถึงวันเกิดฟ้า (13 ม.ค.)`;
       }
     }
     updateBirthday();
 
-    // 3. สร้างหัวใจลอยพื้นหลัง
+    // หัวใจลอยพื้นหลัง
     const bg = document.getElementById('floating-bg');
-    const heartSymbols = ['♡', '♥', '✦', '·'];
-    for (let i = 0; i < 18; i++) {
-      const span = document.createElement('span');
-      span.className = 'bg-heart';
-      span.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
-      span.style.left = Math.random() * 100 + 'vw';
-      span.style.fontSize = (14 + Math.random() * 18) + 'px';
-      span.style.animationDuration = (12 + Math.random() * 14) + 's';
-      span.style.animationDelay = (-Math.random() * 16) + 's';
-      bg.appendChild(span);
+    const symbols = ['♡', '♥', '·'];
+    for (let i = 0; i < 14; i++) {
+      const s = document.createElement('span');
+      s.className = 'bg-heart';
+      s.textContent = symbols[i % symbols.length];
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.fontSize = (13 + Math.random() * 15) + 'px';
+      s.style.animationDuration = (13 + Math.random() * 12) + 's';
+      s.style.animationDelay = (-Math.random() * 14) + 's';
+      bg.appendChild(s);
     }
 
-    // 4. แอนิเมชันค่อยๆ โผล่ตอนเลื่อนหน้าจอ
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-    // 5. เอฟเฟกต์หัวใจพุ่งตอนกดปุ่ม
-    function burstHearts(event, count = 10) {
+    // เอฟเฟกต์หัวใจพุ่ง
+    function burstHearts(event, count = 8) {
       const x = event.clientX || window.innerWidth / 2;
       const y = event.clientY || window.innerHeight / 2;
-      const emojis = ['💗', '💖', '💕', '✨', '🌸'];
-
+      const emojis = ['💗', '💕', '✨', '🌸'];
       for (let i = 0; i < count; i++) {
         const el = document.createElement('span');
         el.className = 'burst-heart';
         el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
-        const dist = 60 + Math.random() * 75;
+        const angle = (Math.PI * 2 * i) / count;
+        const dist = 48 + Math.random() * 56;
         el.style.left = x + 'px';
         el.style.top = y + 'px';
         el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
-        el.style.setProperty('--ty', Math.sin(angle) * dist - 30 + 'px');
+        el.style.setProperty('--ty', Math.sin(angle) * dist - 22 + 'px');
         document.body.appendChild(el);
-        setTimeout(() => el.remove(), 1000);
+        setTimeout(() => el.remove(), 900);
       }
     }
 
-    // 6. สุ่มข้อความน่ารักๆ
+    // เปิด/ปิดจดหมายลับ
+    function toggleNote(event) {
+      const box = document.getElementById('secret-note');
+      const arrow = document.getElementById('note-arrow');
+      const isHidden = box.style.display !== 'block';
+      box.style.display = isHidden ? 'block' : 'none';
+      arrow.textContent = isHidden ? 'ปิด' : 'เปิด';
+      if (isHidden) burstHearts(event, 10);
+    }
+
+    // สุ่มข้อความ
     const quotes = [
       'วันนี้เหนื่อยไหม พักดื่มน้ำและยิ้มให้ตัวเองหน่อยนะ ♡',
-      'ไม่ว่าจะวันไหน รอยยิ้มของฟ้าก็ยังเป็นสิ่งที่ชอบที่สุดเสมอ',
-      'ขอบคุณที่คอยอยู่ข้างๆ และทำให้วันธรรมดาน่ารักขึ้นนะ',
-      'อย่าลืมกินข้าวตรงเวลาด้วยนะ เป็นห่วงเสมอ',
-      'ขอให้วันนี้มีเรื่องดีๆ เข้ามาหาฟ้าเยอะๆ เลย!'
+      'ไม่ว่าจะวันไหน รอยยิ้มของฟ้าก็ยังน่ารักที่สุดเสมอ',
+      'ขอบคุณที่คอยอยู่ข้างๆ และทำให้ทุกวันมีความหมายขึ้นนะ',
+      'อย่าลืมกินข้าวให้ตรงเวลาด้วยล่ะ เป็นห่วงเสมอนะ',
+      'อยู่ด้วยกันแบบนี้ไปนานๆ เลยนะ'
     ];
-    let lastQuoteIdx = -1;
-
+    let lastIdx = -1;
     function nextQuote(event) {
-      const el = document.getElementById('quote-text');
       let idx;
-      do {
-        idx = Math.floor(Math.random() * quotes.length);
-      } while (idx === lastQuoteIdx && quotes.length > 1);
-      lastQuoteIdx = idx;
-
-      el.style.opacity = '0';
-      setTimeout(() => {
-        el.textContent = `“${quotes[idx]}”`;
-        el.style.opacity = '1';
-      }, 200);
-      burstHearts(event, 7);
+      do { idx = Math.floor(Math.random() * quotes.length); } while (idx === lastIdx);
+      lastIdx = idx;
+      const box = document.getElementById('quote-box');
+      box.textContent = `“${quotes[idx]}”`;
+      box.style.display = 'block';
+      burstHearts(event, 6);
     }
 
-    // 7. เปิด/ปิดจดหมายลับ
-    function toggleNote(event) {
-      const note = document.getElementById('secret-note');
-      const btn = document.getElementById('note-btn');
-      const isHidden = note.style.display === 'none' || !note.style.display;
-      if (isHidden) {
-        note.style.display = 'block';
-        btn.textContent = 'ซ่อนจดหมายลับ';
-        burstHearts(event, 14);
-      } else {
-        note.style.display = 'none';
-        btn.textContent = 'เปิดอ่านจดหมายลับ';
-      }
-    }
-
-    // 8. ปุ่มส่งกอด (จำค่าในเครื่อง)
-    let hugs = parseInt(localStorage.getItem('fah_hugs') || '0', 10);
+    // นับจำนวนกอด
+    let hugs = parseInt(localStorage.getItem('nithisit_fah_hugs') || '0', 10);
     document.getElementById('hug-count').textContent = hugs;
-
     function sendHug(event) {
       hugs += 1;
-      localStorage.setItem('fah_hugs', hugs);
+      localStorage.setItem('nithisit_fah_hugs', hugs);
       document.getElementById('hug-count').textContent = hugs;
-      burstHearts(event, 12);
+      burstHearts(event, 10);
     }
 
-    // 9. ซูมรูปในแกลเลอรี (Lightbox)
-    function openLightbox(card) {
-      const img = card.querySelector('img');
-      const caption = card.querySelector('.photo-caption').textContent;
-      document.getElementById('lightbox-img').src = img.src;
-      document.getElementById('lightbox-caption').textContent = caption;
+    // ซูมรูป
+    function openLightbox(tile) {
+      document.getElementById('lightbox-img').src = tile.querySelector('img').src;
+      document.getElementById('lightbox-cap').textContent = tile.dataset.caption || '';
       document.getElementById('lightbox').classList.add('open');
     }
-
     function closeLightbox() {
       document.getElementById('lightbox').classList.remove('open');
     }
