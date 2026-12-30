@@ -178,7 +178,7 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
-      margin-bottom: 8px;
+      margin-bottom: 14px;
     }
 
     .avatar-wrap {
@@ -188,12 +188,6 @@
       gap: 6px;
     }
 
-    .avatar-upload {
-      position: relative;
-      display: inline-block;
-      cursor: pointer;
-    }
-
     .ring {
       padding: 4px;
       border-radius: 50%;
@@ -201,7 +195,7 @@
       transition: transform 0.3s ease;
     }
 
-    .avatar-upload:hover .ring {
+    .ring:hover {
       transform: scale(1.07) rotate(-2deg);
     }
 
@@ -221,22 +215,6 @@
       object-fit: cover;
       border: 3px solid #fff;
       background: #fff;
-    }
-
-    .cam-badge {
-      position: absolute;
-      right: 2px;
-      bottom: 2px;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: #fff;
-      border: 2px solid #d9ebff;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
     }
 
     .avatar-name {
@@ -259,12 +237,6 @@
       30% { transform: scale(1); }
       45% { transform: scale(1.15); }
       70% { transform: scale(1); }
-    }
-
-    .upload-hint {
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-bottom: 12px;
     }
 
     h1 {
@@ -329,22 +301,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-    }
-
-    .mini-btn {
-      background: #fff;
-      border: 1px solid #d5e6ff;
-      color: var(--muted);
-      font-family: 'Prompt', sans-serif;
-      font-size: 0.72rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .mini-btn:hover {
-      background: var(--blue-soft);
-      color: var(--blue);
     }
 
     /* การ์ดข้อมูลคู่ + อารมณ์วันนี้ */
@@ -489,56 +445,6 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Bucket List สิ่งที่อยากทำด้วยกัน */
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      background: #edf2ff;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #ff7eb3, #fde047, #6ee7b7, #5da9ff);
-      transition: width 0.35s ease;
-    }
-
-    .wish-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .wish-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid #e8efff;
-      border-radius: 14px;
-      padding: 10px 12px;
-      cursor: pointer;
-      font-size: 0.88rem;
-      transition: background 0.2s ease;
-    }
-
-    .wish-item.done {
-      background: linear-gradient(90deg, #fff0f6, #ebf5ff);
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    .wish-item input {
-      accent-color: var(--pink);
-      width: 16px;
-      height: 16px;
-      cursor: pointer;
-    }
-
     /* แกลเลอรีรูปคู่ */
     .gallery {
       display: grid;
@@ -552,7 +458,6 @@
       overflow: hidden;
       aspect-ratio: 1 / 1;
       background: linear-gradient(135deg, var(--pink-soft), var(--blue-soft));
-      cursor: pointer;
       border: 2px solid #fff;
     }
 
@@ -567,22 +472,6 @@
     .photo-tile:hover img {
       transform: scale(1.07);
     }
-
-    .tile-add {
-      position: absolute;
-      right: 6px;
-      bottom: 6px;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.92);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.72rem;
-    }
-
-    input[type="file"].hidden-input { display: none; }
 
     /* เอฟเฟกต์สายรุ้ง / หัวใจพุ่ง */
     .burst-item {
@@ -616,56 +505,41 @@
   <div class="rainbow-arch"></div>
   <div class="sky-layer" id="sky-layer"></div>
 
-  <!-- ตัวเลือกไฟล์รูปที่ซ่อนไว้ -->
-  <input type="file" id="upload-me" class="hidden-input" accept="image/*">
-  <input type="file" id="upload-fah" class="hidden-input" accept="image/*">
-  <input type="file" id="upload-mem-1" class="hidden-input" accept="image/*">
-  <input type="file" id="upload-mem-2" class="hidden-input" accept="image/*">
-  <input type="file" id="upload-mem-3" class="hidden-input" accept="image/*">
-
   <main class="wrap">
-    <!-- 1. การ์ดหัวรูปคู่ -->
+    <!-- 1. การ์ดหัวรูปคู่ (แก้ลิงก์รูปที่ src="..." ได้โดยตรง) -->
     <section class="card hero">
       <div class="rainbow-strip"></div>
       <div class="status-pill">🌈 Pink & Blue Sky · Since 12 Sep 2026</div>
 
       <div class="couple-avatars">
         <div class="avatar-wrap">
-          <label class="avatar-upload" for="upload-me" title="แตะเพื่อเปลี่ยนรูปนิฐิสิทธิ">
-            <div class="ring me">
-              <img
-                id="img-me"
-                src="img/me-profile.jpg"
-                alt="รูปนิฐิสิทธิ"
-                class="avatar"
-                onerror="this.src='https://placehold.co/240x240/e2f1ff/5da9ff?text=Me'"
-              >
-            </div>
-            <span class="cam-badge">📷</span>
-          </label>
+          <div class="ring me">
+            <!-- เปลี่ยนรูปนิฐิสิทธิตรงนี้ -->
+            <img
+              src="img/me-profile.jpg"
+              alt="รูปนิฐิสิทธิ"
+              class="avatar"
+              onerror="this.src='https://placehold.co/240x240/e2f1ff/5da9ff?text=Me'"
+            >
+          </div>
           <span class="avatar-name">นิฐิสิทธิ</span>
         </div>
 
         <div class="rainbow-heart" aria-hidden="true">💖</div>
 
         <div class="avatar-wrap">
-          <label class="avatar-upload" for="upload-fah" title="แตะเพื่อเปลี่ยนรูปฟ้า">
-            <div class="ring fah">
-              <img
-                id="img-fah"
-                src="img/fah-profile.jpg"
-                alt="รูปฟ้า"
-                class="avatar"
-                onerror="this.src='https://placehold.co/240x240/ffe3ee/ff6fa1?text=Fah'"
-              >
-            </div>
-            <span class="cam-badge">📷</span>
-          </label>
+          <div class="ring fah">
+            <!-- เปลี่ยนรูปฟ้าตรงนี้ -->
+            <img
+              src="img/fah-profile.jpg"
+              alt="รูปฟ้า"
+              class="avatar"
+              onerror="this.src='https://placehold.co/240x240/ffe3ee/ff6fa1?text=Fah'"
+            >
+          </div>
           <span class="avatar-name">ฟ้า</span>
         </div>
       </div>
-
-      <div class="upload-hint">แตะที่รูปโปรไฟล์หรือ 📷 เพื่อเลือกรูปใส่ได้เลย</div>
 
       <h1>นิฐิสิทธิ ♡ ฟ้า</h1>
       <p class="bio-desc">อยู่ด้วยกันเหมือนสายรุ้งหลังฝนตก สดใสไปทุกวันนะ ☁️🌈</p>
@@ -696,7 +570,6 @@
     <section class="card">
       <div class="section-title">
         <span>☁️ Couple Profile & Mood</span>
-        <button class="mini-btn" onclick="resetPhotos()">รีเซ็ตรูป</button>
       </div>
       <div class="duo-grid">
         <div class="person-box me">
@@ -748,34 +621,19 @@
       </div>
     </section>
 
-    <!-- 4. Bucket List สิ่งที่อยากทำด้วยกัน -->
-    <section class="card">
-      <div class="section-title">
-        <span>📝 Bucket List ของเรา</span>
-        <span class="mini-btn" id="wish-progress-text">0 / 4</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="wish-progress-fill"></div>
-      </div>
-      <div class="wish-list" id="wish-list"></div>
-    </section>
-
-    <!-- 5. แกลเลอรีรูปคู่ -->
+    <!-- 4. แกลเลอรีรูปคู่ (แก้ลิงก์รูปที่ src="..." ได้โดยตรง) -->
     <section class="card">
       <div class="section-title"><span>📸 Our Memories</span></div>
       <div class="gallery">
-        <label class="photo-tile" for="upload-mem-1" title="แตะเพื่อเปลี่ยนรูป">
-          <img id="img-mem-1" src="img/fah-profile.jpg" alt="ความทรงจำที่ 1" onerror="this.src='https://placehold.co/300x300/ffe3ee/ff6fa1?text=Photo+1'">
-          <span class="tile-add">📷</span>
-        </label>
-        <label class="photo-tile" for="upload-mem-2" title="แตะเพื่อเปลี่ยนรูป">
-          <img id="img-mem-2" src="img/me-profile.jpg" alt="ความทรงจำที่ 2" onerror="this.src='https://placehold.co/300x300/e2f1ff/5da9ff?text=Photo+2'">
-          <span class="tile-add">📷</span>
-        </label>
-        <label class="photo-tile" for="upload-mem-3" title="แตะเพื่อเปลี่ยนรูป">
-          <img id="img-mem-3" src="https://placehold.co/300x300/f3e8ff/a78bfa?text=Add+Pic" alt="ความทรงจำที่ 3">
-          <span class="tile-add">📷</span>
-        </label>
+        <div class="photo-tile">
+          <img src="img/fah-profile.jpg" alt="ความทรงจำที่ 1" onerror="this.src='https://placehold.co/300x300/ffe3ee/ff6fa1?text=Photo+1'">
+        </div>
+        <div class="photo-tile">
+          <img src="img/me-profile.jpg" alt="ความทรงจำที่ 2" onerror="this.src='https://placehold.co/300x300/e2f1ff/5da9ff?text=Photo+2'">
+        </div>
+        <div class="photo-tile">
+          <img src="img/memory-3.jpg" alt="ความทรงจำที่ 3" onerror="this.src='https://placehold.co/300x300/f3e8ff/a78bfa?text=Photo+3'">
+        </div>
       </div>
     </section>
 
@@ -814,64 +672,7 @@
       sky.appendChild(s);
     }
 
-    // 2. อัปโหลดรูป + ย่อขนาด + บันทึกใน localStorage
-    const photoSlots = [
-      { inputId: 'upload-me', imgId: 'img-me', key: 'couple_img_me' },
-      { inputId: 'upload-fah', imgId: 'img-fah', key: 'couple_img_fah' },
-      { inputId: 'upload-mem-1', imgId: 'img-mem-1', key: 'couple_img_mem1' },
-      { inputId: 'upload-mem-2', imgId: 'img-mem-2', key: 'couple_img_mem2' },
-      { inputId: 'upload-mem-3', imgId: 'img-mem-3', key: 'couple_img_mem3' }
-    ];
-
-    function compressAndSave(file, imgEl, storageKey) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const image = new Image();
-        image.onload = () => {
-          const maxSize = 600;
-          let width = image.width;
-          let height = image.height;
-          if (width > height && width > maxSize) {
-            height = Math.round((height * maxSize) / width);
-            width = maxSize;
-          } else if (height > maxSize) {
-            width = Math.round((width * maxSize) / height);
-            height = maxSize;
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          canvas.getContext('2d').drawImage(image, 0, 0, width, height);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
-          imgEl.src = dataUrl;
-          try {
-            localStorage.setItem(storageKey, dataUrl);
-          } catch (err) {
-            alert('พื้นที่เก็บรูปในเบราว์เซอร์เต็ม ลองใช้รูปเล็กลงหรือกดรีเซ็ตรูปครับ');
-          }
-        };
-        image.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    photoSlots.forEach(({ inputId, imgId, key }) => {
-      const input = document.getElementById(inputId);
-      const img = document.getElementById(imgId);
-      const saved = localStorage.getItem(key);
-      if (saved) img.src = saved;
-      input.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (file) compressAndSave(file, img, key);
-      });
-    });
-
-    function resetPhotos() {
-      photoSlots.forEach(({ key }) => localStorage.removeItem(key));
-      location.reload();
-    }
-
-    // 3. นับเวลาคบกันสด (12 ก.ย. 2026)
+    // 2. นับเวลาคบกันสด (12 ก.ย. 2026)
     const startDate = new Date('2026-09-12T00:00:00');
     function updateCounter() {
       const diff = Math.max(0, new Date() - startDate);
@@ -883,7 +684,7 @@
     updateCounter();
     setInterval(updateCounter, 1000);
 
-    // 4. นับถอยหลังวันเกิดฟ้า (13 มกราคม)
+    // 3. นับถอยหลังวันเกิดฟ้า (13 มกราคม)
     function updateBirthday() {
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -897,7 +698,7 @@
     }
     updateBirthday();
 
-    // 5. เอฟเฟกต์พุ่งกระจาย (สายรุ้ง / หัวใจ)
+    // 4. เอฟเฟกต์พุ่งกระจาย (สายรุ้ง / หัวใจ)
     function burst(event, emojis, count = 10) {
       const x = event.clientX || window.innerWidth / 2;
       const y = event.clientY || window.innerHeight / 2;
@@ -916,7 +717,7 @@
       }
     }
 
-    // 6. เช็กอารมณ์คู่เราวันนี้
+    // 5. เช็กอารมณ์คู่เราวันนี้
     const moods = ['😊 อารมณ์ดี', '🥺 คิดถึง', '🥰 คลั่งรัก', '😴 ง่วงแล้ว', '🤩 อยากเที่ยว'];
     function loadMood(who, defaultIdx) {
       const idx = parseInt(localStorage.getItem('mood_' + who) ?? defaultIdx, 10);
@@ -931,7 +732,7 @@
       burst(event, who === 'me' ? ['💙', '☁️', '✨'] : ['🩷', '🌸', '✨'], 6);
     }
 
-    // 7. จดหมายลับ & สุ่มคำหวาน
+    // 6. จดหมายลับ & สุ่มคำหวาน
     function toggleNote(event) {
       const box = document.getElementById('secret-note');
       const arrow = document.getElementById('note-arrow');
@@ -959,7 +760,7 @@
       burst(event, ['🩷', '💙', '✨'], 7);
     }
 
-    // 8. ปุ่มส่งกอด & ส่งพลังสายรุ้ง
+    // 7. ปุ่มส่งกอด & ส่งพลังสายรุ้ง
     let hugs = parseInt(localStorage.getItem('nithisit_fah_hugs') || '0', 10);
     let rainbows = parseInt(localStorage.getItem('nithisit_fah_rainbows') || '0', 10);
     document.getElementById('hug-count').textContent = hugs;
@@ -978,44 +779,6 @@
       document.getElementById('rainbow-count').textContent = rainbows;
       burst(event, ['🌈', '✨', '💖', '⭐', '☁️'], 14);
     }
-
-    // 9. Bucket List สิ่งที่อยากทำด้วยกัน
-    const wishes = [
-      'ไปเที่ยวคาเฟ่ถ่ายรูปคู่ด้วยกัน ☕',
-      'นั่งดูพระอาทิตย์ตกด้วยกัน 🌅',
-      'กินของอร่อยร้านโปรดของฟ้า 🍰',
-      'เก็บความทรงจำครบรอบ 1 ปีด้วยกัน 🌈'
-    ];
-    const wishSaved = JSON.parse(localStorage.getItem('nithisit_fah_wishes') || '[]');
-    const wishContainer = document.getElementById('wish-list');
-
-    function renderWishes() {
-      wishContainer.innerHTML = '';
-      let doneCount = 0;
-      wishes.forEach((text, idx) => {
-        const checked = !!wishSaved[idx];
-        if (checked) doneCount += 1;
-        const label = document.createElement('label');
-        label.className = 'wish-item' + (checked ? ' done' : '');
-        const cb = document.createElement('input');
-        cb.type = 'checkbox';
-        cb.checked = checked;
-        cb.addEventListener('change', (e) => {
-          wishSaved[idx] = cb.checked;
-          localStorage.setItem('nithisit_fah_wishes', JSON.stringify(wishSaved));
-          renderWishes();
-          if (cb.checked) burst(e, ['🌈', '✨', '🎉'], 8);
-        });
-        const span = document.createElement('span');
-        span.textContent = text;
-        label.appendChild(cb);
-        label.appendChild(span);
-        wishContainer.appendChild(label);
-      });
-      document.getElementById('wish-progress-text').textContent = `${doneCount} / ${wishes.length}`;
-      document.getElementById('wish-progress-fill').style.width = `${(doneCount / wishes.length) * 100}%`;
-    }
-    renderWishes();
   </script>
 </body>
 </html>
