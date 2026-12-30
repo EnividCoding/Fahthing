@@ -456,14 +456,29 @@
       z-index: 999;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 6px 12px 6px 6px;
+      gap: 6px;
+      padding: 6px 12px 6px 8px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 2px solid #fff;
       box-shadow: 0 10px 24px rgba(93, 169, 255, 0.28), 0 4px 12px rgba(255, 111, 161, 0.2);
+    }
+
+    .skip-btn {
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 999px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .skip-btn:hover {
+      transform: scale(1.15);
+      background: rgba(255, 111, 161, 0.14);
     }
 
     .music-btn {
@@ -504,6 +519,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      margin-left: 4px;
     }
 
     .vol-icon {
@@ -513,7 +529,7 @@
     }
 
     .vol-slider {
-      width: 76px;
+      width: 72px;
       height: 5px;
       -webkit-appearance: none;
       appearance: none;
@@ -578,7 +594,7 @@
     @media (max-width: 390px) {
       .avatar { width: 82px; height: 82px; }
       .duo-grid { grid-template-columns: 1fr; }
-      .vol-slider { width: 62px; }
+      .vol-slider { width: 58px; }
     }
   </style>
 </head>
@@ -713,13 +729,15 @@
     </footer>
   </main>
 
-  <!-- ไฟล์เพลงพื้นหลัง + แถบปรับเสียง -->
-  <audio id="bg-music" src="music/หลงรักเธอจะตายแล้ว Falling Snowman.mp3" autoplay loop preload="auto"></audio>
+  <!-- ไฟล์เพลงพื้นหลัง + แถบปรับเสียงและปุ่มข้ามเพลง -->
+  <audio id="bg-music" autoplay preload="auto"></audio>
   <div class="music-player" aria-label="เครื่องเล่นเพลง">
+    <button class="skip-btn" onclick="prevSong()" title="เพลงก่อนหน้า">⏮</button>
     <button id="music-btn" class="music-btn" onclick="toggleMusic(event)" aria-label="เปิดหรือปิดเพลง">
       <span class="music-icon" id="music-icon">🎵</span>
       <span id="music-label">เปิดเพลง</span>
     </button>
+    <button class="skip-btn" onclick="nextSong()" title="เพลงถัดไป">⏭</button>
     <div class="volume-control">
       <span class="vol-icon" id="vol-icon" onclick="toggleMute()" title="ปิด/เปิดเสียง">🔉</span>
       <input
@@ -859,7 +877,16 @@
       burst(event, ['🌈', '✨', '💖', '⭐', '☁️'], 14);
     }
 
-    // 7. เครื่องเล่นเพลงอัตโนมัติ + ปรับระดับเสียง
+    // 7. เครื่องเล่นเพลงอัตโนมัติ (Playlist) + ปรับระดับเสียง
+    // เวลาเพิ่มเพลงใหม่ ให้ใส่ชื่อไฟล์ .mp3 ต่อท้ายใน playlist ด้านล่างนี้เลยครับ
+    const playlist = [
+      'music/หลงรักเธอจะตายแล้ว Falling Snowman.mp3',
+      'music/เธอทั้งนั้น - Groove Riders (cover) _ ZONA 🐳 [L2O7xfI5eGw].mp3',
+      'music/No One Else เธอคือกาแฟในตอนเช้า OFFICIAL MV.mp3',
+      'music/PUN รักให้เธอได้รู้ Proof.Official Lyric Video.mp3'
+    ];
+    let currentSong = 0;
+
     const audio = document.getElementById('bg-music');
     const musicBtn = document.getElementById('music-btn');
     const musicIcon = document.getElementById('music-icon');
@@ -869,7 +896,31 @@
     let lastVolume = 0.5;
     let userPausedManually = false;
 
+    audio.src = playlist[currentSong];
     audio.volume = 0.5;
+
+    // เล่นเพลงถัดไปอัตโนมัติเมื่อจบเพลง
+    audio.addEventListener('ended', () => {
+      nextSong(true);
+    });
+
+    function loadAndPlay(index, forcePlay = false) {
+      currentSong = (index + playlist.length) % playlist.length;
+      const shouldPlay = forcePlay || !audio.paused;
+      audio.src = playlist[currentSong];
+      if (shouldPlay) {
+        userPausedManually = false;
+        audio.play().then(() => updateMusicUI(true)).catch(() => {});
+      }
+    }
+
+    function nextSong(forcePlay = false) {
+      loadAndPlay(currentSong + 1, forcePlay);
+    }
+
+    function prevSong() {
+      loadAndPlay(currentSong - 1, true);
+    }
 
     function updateMusicUI(isPlaying) {
       if (isPlaying) {
@@ -919,7 +970,7 @@
           updateMusicUI(true);
           burst(event, ['🎵', '🎶', '✨', '🩷'], 8);
         }).catch(() => {
-          alert('ยังเล่นเพลงไม่ได้ เช็กว่ามีไฟล์ music/หลงรักเธอจะตายแล้ว Falling Snowman.mp3 อยู่ในโปรเจกต์แล้วหรือยังครับ');
+          alert('ยังเล่นเพลงไม่ได้ เช็กว่ามีไฟล์เพลงในโฟลเดอร์ music/ ครบตรงชื่อหรือไม่ครับ');
         });
       } else {
         userPausedManually = true;
