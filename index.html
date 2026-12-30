@@ -15,8 +15,6 @@
       --blue: #5da9ff;
       --blue-soft: #e2f1ff;
       --purple: #a78bfa;
-      --mint: #6ee7b7;
-      --yellow: #fde047;
       --card: rgba(255, 255, 255, 0.84);
       --border: rgba(255, 255, 255, 0.96);
       --text: #3a3042;
@@ -121,7 +119,6 @@
       50% { opacity: 1; transform: scale(1.2); }
     }
 
-    /* กล่องเนื้อหาทรง Bio */
     .wrap {
       position: relative;
       z-index: 1;
@@ -141,7 +138,6 @@
       position: relative;
     }
 
-    /* แถบสายรุ้งบางๆ บนการ์ดหัว */
     .hero {
       text-align: center;
       padding: 34px 20px 26px;
@@ -172,7 +168,6 @@
       box-shadow: 0 4px 12px rgba(93, 169, 255, 0.14);
     }
 
-    /* รูปโปรไฟล์คู่ */
     .couple-avatars {
       display: flex;
       align-items: center;
@@ -256,7 +251,6 @@
       margin-bottom: 18px;
     }
 
-    /* ตัวนับเวลาเรียลไทม์ */
     .counter-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -291,7 +285,6 @@
       color: var(--muted);
     }
 
-    /* หัวข้อส่วนต่างๆ */
     .section-title {
       font-family: 'Kanit', sans-serif;
       font-size: 1.12rem;
@@ -303,7 +296,6 @@
       gap: 8px;
     }
 
-    /* การ์ดข้อมูลคู่ + อารมณ์วันนี้ */
     .duo-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -312,7 +304,7 @@
 
     .person-box {
       border-radius: 20px;
-      padding: 14px 12px;
+      padding: 16px 12px;
       text-align: center;
       border: 1.5px solid #fff;
     }
@@ -340,21 +332,6 @@
       margin-top: 4px;
     }
 
-    .mood-btn {
-      margin-top: 10px;
-      background: #fff;
-      border: 1px solid rgba(167, 139, 250, 0.35);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-family: 'Prompt', sans-serif;
-      font-size: 0.78rem;
-      cursor: pointer;
-      color: var(--text);
-      transition: transform 0.2s ease;
-    }
-
-    .mood-btn:hover { transform: scale(1.06); }
-
     .bday-badge {
       display: inline-flex;
       align-items: center;
@@ -374,7 +351,6 @@
       margin: 0 4px;
     }
 
-    /* ปุ่มลูกเล่น */
     .btn-stack {
       display: flex;
       flex-direction: column;
@@ -445,7 +421,6 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* แกลเลอรีรูปคู่ */
     .gallery {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -473,7 +448,6 @@
       transform: scale(1.07);
     }
 
-    /* เอฟเฟกต์สายรุ้ง / หัวใจพุ่ง */
     .burst-item {
       position: fixed;
       font-size: 1.35rem;
@@ -506,7 +480,7 @@
   <div class="sky-layer" id="sky-layer"></div>
 
   <main class="wrap">
-    <!-- 1. การ์ดหัวรูปคู่ (แก้ลิงก์รูปที่ src="..." ได้โดยตรง) -->
+    <!-- 1. การ์ดหัวรูปคู่ (ใส่ไฟล์ PNG ในโฟลเดอร์ img/) -->
     <section class="card hero">
       <div class="rainbow-strip"></div>
       <div class="status-pill">🌈 Pink & Blue Sky · Since 12 Sep 2026</div>
@@ -514,13 +488,7 @@
       <div class="couple-avatars">
         <div class="avatar-wrap">
           <div class="ring me">
-            <!-- เปลี่ยนรูปนิฐิสิทธิตรงนี้ -->
-            <img
-              src="img/me-profile.jpg"
-              alt="รูปนิฐิสิทธิ"
-              class="avatar"
-              onerror="this.src='https://placehold.co/240x240/e2f1ff/5da9ff?text=Me'"
-            >
+            <img src="img/me-profile.png" alt="รูปนิฐิสิทธิ" class="avatar">
           </div>
           <span class="avatar-name">นิฐิสิทธิ</span>
         </div>
@@ -529,13 +497,7 @@
 
         <div class="avatar-wrap">
           <div class="ring fah">
-            <!-- เปลี่ยนรูปฟ้าตรงนี้ -->
-            <img
-              src="img/fah-profile.jpg"
-              alt="รูปฟ้า"
-              class="avatar"
-              onerror="this.src='https://placehold.co/240x240/ffe3ee/ff6fa1?text=Fah'"
-            >
+            <img src="img/fah-profile.png" alt="รูปฟ้า" class="avatar">
           </div>
           <span class="avatar-name">ฟ้า</span>
         </div>
@@ -566,23 +528,21 @@
       <div class="since-note">คบกันมาตั้งแต่ 12 กันยายน 2026</div>
     </section>
 
-    <!-- 2. ข้อมูลคู่เรา + เช็กอารมณ์วันนี้ -->
+    <!-- 2. ข้อมูลคู่เรา -->
     <section class="card">
       <div class="section-title">
-        <span>☁️ Couple Profile & Mood</span>
+        <span>☁️ Couple Profile</span>
       </div>
       <div class="duo-grid">
         <div class="person-box me">
           <div class="person-role">Boyfriend · Sky Blue</div>
           <div class="person-name">นิฐิสิทธิ<br>แสงเทียน</div>
           <div class="person-meta">ทีมคอยดูแล & ซัพพอร์ต</div>
-          <button class="mood-btn" id="mood-me" onclick="cycleMood('me', event)">อารมณ์: 😊 อารมณ์ดี</button>
         </div>
         <div class="person-box fah">
           <div class="person-role">Girlfriend · Pastel Pink</div>
           <div class="person-name">ฟ้า<br>ทิวาวัลค์ ไชยคำ</div>
           <div class="person-meta">เกิด 13 ม.ค. 2553</div>
-          <button class="mood-btn" id="mood-fah" onclick="cycleMood('fah', event)">อารมณ์: 🥺 คิดถึง</button>
         </div>
       </div>
 
@@ -621,18 +581,18 @@
       </div>
     </section>
 
-    <!-- 4. แกลเลอรีรูปคู่ (แก้ลิงก์รูปที่ src="..." ได้โดยตรง) -->
+    <!-- 4. แกลเลอรีรูปคู่ (ใส่ไฟล์ PNG ในโฟลเดอร์ img/) -->
     <section class="card">
       <div class="section-title"><span>📸 Our Memories</span></div>
       <div class="gallery">
         <div class="photo-tile">
-          <img src="img/fah-profile.jpg" alt="ความทรงจำที่ 1" onerror="this.src='https://placehold.co/300x300/ffe3ee/ff6fa1?text=Photo+1'">
+          <img src="img/memory-1.png" alt="ความทรงจำที่ 1">
         </div>
         <div class="photo-tile">
-          <img src="img/me-profile.jpg" alt="ความทรงจำที่ 2" onerror="this.src='https://placehold.co/300x300/e2f1ff/5da9ff?text=Photo+2'">
+          <img src="img/memory-2.png" alt="ความทรงจำที่ 2">
         </div>
         <div class="photo-tile">
-          <img src="img/memory-3.jpg" alt="ความทรงจำที่ 3" onerror="this.src='https://placehold.co/300x300/f3e8ff/a78bfa?text=Photo+3'">
+          <img src="img/memory-3.png" alt="ความทรงจำที่ 3">
         </div>
       </div>
     </section>
@@ -698,7 +658,7 @@
     }
     updateBirthday();
 
-    // 4. เอฟเฟกต์พุ่งกระจาย (สายรุ้ง / หัวใจ)
+    // 4. เอฟเฟกต์พุ่งกระจาย
     function burst(event, emojis, count = 10) {
       const x = event.clientX || window.innerWidth / 2;
       const y = event.clientY || window.innerHeight / 2;
@@ -717,22 +677,7 @@
       }
     }
 
-    // 5. เช็กอารมณ์คู่เราวันนี้
-    const moods = ['😊 อารมณ์ดี', '🥺 คิดถึง', '🥰 คลั่งรัก', '😴 ง่วงแล้ว', '🤩 อยากเที่ยว'];
-    function loadMood(who, defaultIdx) {
-      const idx = parseInt(localStorage.getItem('mood_' + who) ?? defaultIdx, 10);
-      document.getElementById('mood-' + who).textContent = 'อารมณ์: ' + moods[idx % moods.length];
-      return idx % moods.length;
-    }
-    const moodState = { me: loadMood('me', 0), fah: loadMood('fah', 1) };
-    function cycleMood(who, event) {
-      moodState[who] = (moodState[who] + 1) % moods.length;
-      localStorage.setItem('mood_' + who, moodState[who]);
-      document.getElementById('mood-' + who).textContent = 'อารมณ์: ' + moods[moodState[who]];
-      burst(event, who === 'me' ? ['💙', '☁️', '✨'] : ['🩷', '🌸', '✨'], 6);
-    }
-
-    // 6. จดหมายลับ & สุ่มคำหวาน
+    // 5. จดหมายลับ & สุ่มคำหวาน
     function toggleNote(event) {
       const box = document.getElementById('secret-note');
       const arrow = document.getElementById('note-arrow');
@@ -760,7 +705,7 @@
       burst(event, ['🩷', '💙', '✨'], 7);
     }
 
-    // 7. ปุ่มส่งกอด & ส่งพลังสายรุ้ง
+    // 6. ปุ่มส่งกอด & ส่งพลังสายรุ้ง
     let hugs = parseInt(localStorage.getItem('nithisit_fah_hugs') || '0', 10);
     let rainbows = parseInt(localStorage.getItem('nithisit_fah_rainbows') || '0', 10);
     document.getElementById('hug-count').textContent = hugs;
