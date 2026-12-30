@@ -35,7 +35,7 @@
       min-height: 100vh;
       background: linear-gradient(155deg, #ffd6e8 0%, #f5e6ff 35%, #d6ecff 70%, #e0f7ff 100%);
       background-attachment: fixed;
-      padding: 20px 14px 96px;
+      padding: 20px 14px 104px;
       overflow-x: hidden;
       position: relative;
     }
@@ -448,30 +448,43 @@
       transform: scale(1.07);
     }
 
-    /* ปุ่มเพลงลอยมุมขวาล่าง */
-    .music-btn {
+    /* แถบควบคุมเพลงและปรับเสียงมุมขวาล่าง */
+    .music-player {
       position: fixed;
-      right: 16px;
-      bottom: 16px;
+      right: 14px;
+      bottom: 14px;
       z-index: 999;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      border: 2px solid #fff;
+      gap: 10px;
+      padding: 6px 12px 6px 6px;
       border-radius: 999px;
-      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid #fff;
+      box-shadow: 0 10px 24px rgba(93, 169, 255, 0.28), 0 4px 12px rgba(255, 111, 161, 0.2);
+    }
+
+    .music-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
       font-family: 'Prompt', sans-serif;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 500;
       color: #fff;
       background: linear-gradient(90deg, #ff74a4, #a78bfa, #5da9ff);
-      box-shadow: 0 10px 24px rgba(93, 169, 255, 0.34), 0 4px 12px rgba(255, 111, 161, 0.24);
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
     }
 
     .music-btn:hover {
-      transform: translateY(-2px);
+      transform: scale(1.04);
     }
 
     .music-btn.playing {
@@ -480,16 +493,61 @@
 
     .music-icon {
       display: inline-block;
-      font-size: 1rem;
+      font-size: 0.96rem;
     }
 
     .music-btn.playing .music-icon {
       animation: spinSlow 3.5s linear infinite;
     }
 
+    .volume-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vol-icon {
+      font-size: 0.95rem;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .vol-slider {
+      width: 76px;
+      height: 5px;
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff74a4, #5da9ff);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .vol-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #ff6fa1;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+      cursor: pointer;
+    }
+
+    .vol-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #ff6fa1;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+      cursor: pointer;
+    }
+
     @keyframes musicPulse {
-      0%, 100% { box-shadow: 0 10px 24px rgba(93, 169, 255, 0.34), 0 0 0 0 rgba(255, 116, 164, 0.45); }
-      50% { box-shadow: 0 10px 24px rgba(93, 169, 255, 0.42), 0 0 0 10px rgba(255, 116, 164, 0); }
+      0%, 100% { box-shadow: 0 4px 14px rgba(93, 169, 255, 0.3), 0 0 0 0 rgba(255, 116, 164, 0.45); }
+      50% { box-shadow: 0 4px 14px rgba(93, 169, 255, 0.38), 0 0 0 8px rgba(255, 116, 164, 0); }
     }
 
     @keyframes spinSlow {
@@ -520,6 +578,7 @@
     @media (max-width: 390px) {
       .avatar { width: 82px; height: 82px; }
       .duo-grid { grid-template-columns: 1fr; }
+      .vol-slider { width: 62px; }
     }
   </style>
 </head>
@@ -654,12 +713,27 @@
     </footer>
   </main>
 
-  <!-- ไฟล์เพลงพื้นหลัง -->
-  <audio id="bg-music" src="music/หลงรักเธอจะตายแล้ว Falling Snowman.mp3" loop preload="metadata"></audio>
-  <button id="music-btn" class="music-btn" onclick="toggleMusic(event)" aria-label="เปิดหรือปิดเพลง">
-    <span class="music-icon" id="music-icon">🎵</span>
-    <span id="music-label">เปิดเพลง</span>
-  </button>
+  <!-- ไฟล์เพลงพื้นหลัง + แถบปรับเสียง -->
+  <audio id="bg-music" src="music/หลงรักเธอจะตายแล้ว Falling Snowman.mp3" autoplay loop preload="auto"></audio>
+  <div class="music-player" aria-label="เครื่องเล่นเพลง">
+    <button id="music-btn" class="music-btn" onclick="toggleMusic(event)" aria-label="เปิดหรือปิดเพลง">
+      <span class="music-icon" id="music-icon">🎵</span>
+      <span id="music-label">เปิดเพลง</span>
+    </button>
+    <div class="volume-control">
+      <span class="vol-icon" id="vol-icon" onclick="toggleMute()" title="ปิด/เปิดเสียง">🔉</span>
+      <input
+        type="range"
+        id="vol-slider"
+        class="vol-slider"
+        min="0"
+        max="100"
+        value="50"
+        aria-label="ปรับระดับเสียง"
+        oninput="changeVolume(this.value)"
+      >
+    </div>
+  </div>
 
   <script>
     // 1. สร้างก้อนเมฆและดาววิบวับด้านหลัง
@@ -785,29 +859,101 @@
       burst(event, ['🌈', '✨', '💖', '⭐', '☁️'], 14);
     }
 
-    // 7. ปุ่มเปิด–ปิดเพลงพื้นหลัง
-    function toggleMusic(event) {
-      const audio = document.getElementById('bg-music');
-      const btn = document.getElementById('music-btn');
-      const icon = document.getElementById('music-icon');
-      const label = document.getElementById('music-label');
+    // 7. เครื่องเล่นเพลงอัตโนมัติ + ปรับระดับเสียง
+    const audio = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+    const musicIcon = document.getElementById('music-icon');
+    const musicLabel = document.getElementById('music-label');
+    const volSlider = document.getElementById('vol-slider');
+    const volIcon = document.getElementById('vol-icon');
+    let lastVolume = 0.5;
+    let userPausedManually = false;
 
+    audio.volume = 0.5;
+
+    function updateMusicUI(isPlaying) {
+      if (isPlaying) {
+        musicBtn.classList.add('playing');
+        musicIcon.textContent = '🎶';
+        musicLabel.textContent = 'ปิดเพลง';
+      } else {
+        musicBtn.classList.remove('playing');
+        musicIcon.textContent = '🎵';
+        musicLabel.textContent = 'เปิดเพลง';
+      }
+    }
+
+    function updateVolumeIcon(val) {
+      if (val == 0) volIcon.textContent = '🔇';
+      else if (val < 50) volIcon.textContent = '🔉';
+      else volIcon.textContent = '🔊';
+    }
+
+    function changeVolume(value) {
+      const num = Number(value);
+      audio.volume = num / 100;
+      if (num > 0) {
+        audio.muted = false;
+        lastVolume = audio.volume;
+      }
+      updateVolumeIcon(num);
+    }
+
+    function toggleMute() {
+      if (audio.muted || audio.volume === 0) {
+        audio.muted = false;
+        audio.volume = lastVolume > 0 ? lastVolume : 0.5;
+        volSlider.value = Math.round(audio.volume * 100);
+      } else {
+        lastVolume = audio.volume;
+        audio.muted = true;
+        volSlider.value = 0;
+      }
+      updateVolumeIcon(volSlider.value);
+    }
+
+    function toggleMusic(event) {
       if (audio.paused) {
+        userPausedManually = false;
         audio.play().then(() => {
-          btn.classList.add('playing');
-          icon.textContent = '🎶';
-          label.textContent = 'ปิดเพลง';
+          updateMusicUI(true);
           burst(event, ['🎵', '🎶', '✨', '🩷'], 8);
         }).catch(() => {
           alert('ยังเล่นเพลงไม่ได้ เช็กว่ามีไฟล์ music/หลงรักเธอจะตายแล้ว Falling Snowman.mp3 อยู่ในโปรเจกต์แล้วหรือยังครับ');
         });
       } else {
+        userPausedManually = true;
         audio.pause();
-        btn.classList.remove('playing');
-        icon.textContent = '🎵';
-        label.textContent = 'เปิดเพลง';
+        updateMusicUI(false);
       }
     }
+
+    // พยายามเล่นเพลงอัตโนมัติทันทีที่เปิดหน้าเว็บ
+    function tryAutoPlay() {
+      if (userPausedManually || !audio.paused) return;
+      audio.play().then(() => {
+        updateMusicUI(true);
+        removeAutoPlayListeners();
+      }).catch(() => {
+        // เบราว์เซอร์บล็อก autoplay จะรอให้ผู้ใช้แตะหน้าเว็บครั้งแรกแล้วเล่นให้เอง
+      });
+    }
+
+    function onFirstInteraction(e) {
+      if (e.target.closest('.music-player')) return;
+      tryAutoPlay();
+    }
+
+    function removeAutoPlayListeners() {
+      document.removeEventListener('click', onFirstInteraction);
+      document.removeEventListener('touchstart', onFirstInteraction);
+      document.removeEventListener('keydown', onFirstInteraction);
+    }
+
+    window.addEventListener('load', tryAutoPlay);
+    document.addEventListener('click', onFirstInteraction);
+    document.addEventListener('touchstart', onFirstInteraction);
+    document.addEventListener('keydown', onFirstInteraction);
   </script>
 </body>
 </html>
