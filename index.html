@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>พื้นที่ของคนพิเศษ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fff8f6;
+      --card: #ffffff;
+      --accent: #e87a90;
+      --accent-soft: #fde8ec;
+      --text: #3a2e32;
+      --muted: #7c6a70;
+      --shadow: 0 12px 30px rgba(232, 122, 144, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: radial-gradient(circle at top left, #ffeef2 0%, var(--bg) 50%, #fff5eb 100%);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* ส่วนหัวโปรไฟล์ */
+    .hero {
+      background: var(--card);
+      border-radius: 28px;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid var(--accent-soft);
+      box-shadow: 0 8px 20px rgba(232, 122, 144, 0.25);
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Kanit', sans-serif;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 22px;
+      font-size: 0.98rem;
+    }
+
+    /* กล่องนับวัน */
+    .counter-box {
+      display: inline-flex;
+      gap: 20px;
+      background: var(--bg);
+      padding: 14px 28px;
+      border-radius: 18px;
+      border: 1px solid #f7dce1;
+    }
+
+    .counter-item strong {
+      display: block;
+      font-family: 'Kanit', sans-serif;
+      font-size: 1.5rem;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .counter-item span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* หัวข้อแต่ละส่วน */
+    .section-card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-family: 'Kanit', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* กริดข้อมูลที่ชอบ */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+    }
+
+    .info-item {
+      background: var(--bg);
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid #f9e3e7;
+    }
+
+    .info-item .label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .info-item .value {
+      font-weight: 500;
+      font-size: 0.98rem;
+    }
+
+    /* ไทม์ไลน์ความทรงจำ */
+    .timeline {
+      border-left: 3px solid var(--accent-soft);
+      padding-left: 20px;
+      margin-left: 6px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -27px;
+      top: 7px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--card);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .timeline-date {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .timeline-title {
+      font-weight: 500;
+      margin: 2px 0;
+    }
+
+    .timeline-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* แกลเลอรีรูป */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .photo-card {
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .photo-caption {
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ปุ่มฝากข้อความ */
+    .note-box {
+      text-align: center;
+    }
+
+    .btn-love {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+      box-shadow: 0 6px 16px rgba(232, 122, 144, 0.35);
+    }
+
+    .btn-love:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    #secret-note {
+      margin-top: 16px;
+      padding: 16px 20px;
+      background: var(--accent-soft);
+      border-radius: 16px;
+      color: var(--text);
+      display: none;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.65rem; }
+      .hero, .section-card { padding: 24px 18px; }
+      .counter-box { gap: 14px; padding: 12px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 1. ส่วนโปรไฟล์ด้านบน -->
+    <section class="hero">
+      <!-- เปลี่ยนเป็นรูปแฟน เช่น src="images/profile.jpg" -->
+      <img src="https://placehold.co/300x300/fde8ec/e87a90?text=Photo" alt="รูปโปรไฟล์" class="avatar">
+      <div><span class="badge">My Favorite Person</span></div>
+      <!-- แก้ชื่อแฟนตรงนี้ -->
+      <h1>ชื่อเล่น (ชื่อจริง)</h1>
+      <p class="subtitle">
+        ขอบคุณที่เข้ามาเป็นรอยยิ้มในทุกๆ วัน หน้าเว็บนี้ตั้งใจทำไว้เก็บข้อมูลน่ารักๆ และความทรงจำของเรา
+      </p>
+
+      <div class="counter-box">
+        <div class="counter-item">
+          <strong id="days-count">0</strong>
+          <span>วันที่คบกัน</span>
+        </div>
+        <div class="counter-item">
+          <strong>100%</strong>
+          <span>ความน่ารัก</span>
+        </div>
+        <div class="counter-item">
+          <strong>∞</strong>
+          <span>ความทรงจำ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ข้อมูลส่วนตัวและของที่ชอบ -->
+    <section class="section-card">
+      <h2>About Her</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="label">วันเกิด</div>
+          <div class="value">1 มกราคม 2549</div>
+        </div>
+        <div class="info-item">
+          <div class="label">ของกินที่ชอบ</div>
+          <div class="value">ชาไทย, ขนมเค้ก</div>
+        </div>
+        <div class="info-item">
+          <div class="label">สีที่ชอบ</div>
+          <div class="value">สีชมพู, สีครีม</div>
+        </div>
+        <div class="info-item">
+          <div class="label">งานอดิเรก</div>
+          <div class="value">ฟังเพลง, ถ่ายรูป, เที่ยวคาเฟ่</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ไทม์ไลน์ความทรงจำ -->
+    <section class="section-card">
+      <h2>Our Timeline</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">14 ก.พ. 2025</div>
+          <div class="timeline-title">วันที่รู้จักกันครั้งแรก</div>
+          <div class="timeline-desc">ใส่รายละเอียดสั้นๆ ว่าเจอกันที่ไหน หรือประทับใจอะไรในวันนั้น</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">1 พ.ค. 2025</div>
+          <div class="timeline-title">วันที่เริ่มคบกัน</div>
+          <div class="timeline-desc">จุดเริ่มต้นของความทรงจำดีๆ ที่อยากเก็บไว้ดูตลอดไป</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">ปัจจุบัน</div>
+          <div class="timeline-title">ยังคอยซัพพอร์ตกันเสมอ</div>
+          <div class="timeline-desc">ไม่ว่าวันไหนจะเหนื่อย ก็ขอให้รู้ว่ายังมีคนนี้อยู่ข้างๆ เสมอนะ</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. แกลเลอรีรูปภาพ -->
+    <section class="section-card">
+      <h2>Photo Gallery</h2>
+      <div class="gallery">
+        <div class="photo-card">
+          <img src="https://placehold.co/400x400/fde8ec/e87a90?text=Memory+1" alt="รูปที่ 1">
+          <div class="photo-caption">ทริปแรกของเรา</div>
+        </div>
+        <div class="photo-card">
+          <img src="https://placehold.co/400x400/fff0e6/d98a6c?text=Memory+2" alt="รูปที่ 2">
+          <div class="photo-caption">วันกินของอร่อยด้วยกัน</div>
+        </div>
+        <div class="photo-card">
+          <img src="https://placehold.co/400x400/f3e8fd/9b72cf?text=Memory+3" alt="รูปที่ 3">
+          <div class="photo-caption">รูปโปรดที่ดูกี่ทีก็ยิ้ม</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ข้อความลับ -->
+    <section class="section-card note-box">
+      <h2>A Little Note</h2>
+      <button class="btn-love" onclick="toggleNote()">กดอ่านข้อความตรงนี้</button>
+      <div id="secret-note">
+        ดูแลสุขภาพด้วยนะ พักผ่อนเยอะๆ ขอบคุณที่เป็นเธอในเวอร์ชันที่น่ารักที่สุดเสมอ!
+      </div>
+    </section>
+
+    <footer>
+      Made with care for you ♥
+    </footer>
+  </div>
+
+  <script>
+    // เปลี่ยนวันที่เริ่มคบกันตรงนี้ (รูปแบบ: 'YYYY-MM-DD')
+    const startDate = new Date('2025-05-01');
+    const today = new Date();
+    const diffTime = today - startDate;
+    const diffDays = Math.max(0, Math.floor(diffTime / (1000 * 60 * 60 * 24)));
+    document.getElementById('days-count').textContent = diffDays;
+
+    // ฟังก์ชันเปิด-ปิดข้อความลับ
+    function toggleNote() {
+      const note = document.getElementById('secret-note');
+      note.style.display = note.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+</body>
+</html>
