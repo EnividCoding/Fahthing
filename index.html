@@ -279,8 +279,7 @@
 
     <!-- 1. ส่วนโปรไฟล์ด้านบน -->
     <section class="hero">
-      <!-- เปลี่ยนเป็นรูปแฟน เช่น src="images/profile.jpg" -->
-      <img src="fah-profile.jpg" alt="รูปโปรไฟล์ของฟ้า" class="avatar">
+      <img src="img/fah-profile.jpg" alt="รูปโปรไฟล์ของฟ้า" class="avatar">
       <div><span class="badge">My Favorite Person</span></div>
       <h1>ฟ้า (ทิวาวัลค์ ไชยคำ)</h1>
       <p class="subtitle">
@@ -301,3 +300,99 @@
           <span>ความทรงจำ</span>
         </div>
       </div>
+    </section>
+
+    <!-- 2. ข้อมูลส่วนตัวและของที่ชอบ -->
+    <section class="section-card">
+      <h2>About Her</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="label">วันเกิด</div>
+          <div class="value">13 มกราคม 2553</div>
+        </div>
+        <div class="info-item">
+          <div class="label">ของกินที่ชอบ</div>
+          <div class="value">ชาไทย, ขนมเค้ก</div>
+        </div>
+        <div class="info-item">
+          <div class="label">สีที่ชอบ</div>
+          <div class="value">สีชมพู, สีครีม</div>
+        </div>
+        <div class="info-item">
+          <div class="label">งานอดิเรก</div>
+          <div class="value">ฟังเพลง, ถ่ายรูป, เที่ยวคาเฟ่</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ไทม์ไลน์ความทรงจำ -->
+    <section class="section-card">
+      <h2>Our Timeline</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">วันแรกที่เจอกัน</div>
+          <div class="timeline-title">วันที่รู้จักกันครั้งแรก</div>
+          <div class="timeline-desc">ใส่รายละเอียดสั้นๆ ว่าเจอกันที่ไหน หรือประทับใจอะไรในวันนั้น</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">12 ก.ย. 2026</div>
+          <div class="timeline-title">วันที่เริ่มคบกัน</div>
+          <div class="timeline-desc">จุดเริ่มต้นของความทรงจำดีๆ ที่อยากเก็บไว้ดูตลอดไป</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">ปัจจุบัน</div>
+          <div class="timeline-title">ยังคอยซัพพอร์ตกันเสมอ</div>
+          <div class="timeline-desc">ไม่ว่าวันไหนจะเหนื่อย ก็ขอให้รู้ว่ายังมีคนนี้อยู่ข้างๆ เสมอนะ</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. แกลเลอรีรูปภาพ -->
+    <section class="section-card">
+      <h2>Photo Gallery</h2>
+      <div class="gallery">
+        <div class="photo-card">
+          <img src="https://placehold.co/400x400/fde8ec/e87a90?text=Memory+1" alt="รูปที่ 1">
+          <div class="photo-caption">ทริปแรกของเรา</div>
+        </div>
+        <div class="photo-card">
+          <img src="https://placehold.co/400x400/fff0e6/d98a6c?text=Memory+2" alt="รูปที่ 2">
+          <div class="photo-caption">วันกินของอร่อยด้วยกัน</div>
+        </div>
+        <div class="photo-card">
+          <img src="https://placehold.co/400x400/f3e8fd/9b72cf?text=Memory+3" alt="รูปที่ 3">
+          <div class="photo-caption">รูปโปรดที่ดูกี่ทีก็ยิ้ม</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ข้อความลับ -->
+    <section class="section-card note-box">
+      <h2>A Little Note</h2>
+      <button class="btn-love" onclick="toggleNote()">กดอ่านข้อความตรงนี้</button>
+      <div id="secret-note">
+        ดูแลสุขภาพด้วยนะ พักผ่อนเยอะๆ ขอบคุณที่เป็นเธอในเวอร์ชันที่น่ารักที่สุดเสมอ!
+      </div>
+    </section>
+
+    <footer>
+      Made with care for Fah ♥
+    </footer>
+  </div>
+
+  <script>
+    // วันที่เริ่มคบกัน: 12 กันยายน 2026 (ครบ 109 วัน ณ วันที่ 30 ธันวาคม 2026)
+    const startDate = new Date('2026-09-12T00:00:00');
+    const today = new Date();
+    const diffTime = today - startDate;
+    const diffDays = Math.max(0, Math.floor(diffTime / (1000 * 60 * 60 * 24)));
+    document.getElementById('days-count').textContent = diffDays;
+
+    // ฟังก์ชันเปิด-ปิดข้อความลับ
+    function toggleNote() {
+      const note = document.getElementById('secret-note');
+      note.style.display = note.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+</body>
+</html>
