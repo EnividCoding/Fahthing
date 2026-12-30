@@ -725,7 +725,7 @@
     </section>
 
     <footer>
-      Made with love under a pink & blue sky · Nithisit & Fah 🌈
+      Made with love under a pink & blue sky · Toon & Fah 🌈
     </footer>
   </main>
 
@@ -858,21 +858,21 @@
     }
 
     // 6. ปุ่มส่งกอด & ส่งพลังสายรุ้ง
-    let hugs = parseInt(localStorage.getItem('nithisit_fah_hugs') || '0', 10);
-    let rainbows = parseInt(localStorage.getItem('nithisit_fah_rainbows') || '0', 10);
+    let hugs = parseInt(localStorage.getItem('toon_fah_hugs') || '0', 10);
+    let rainbows = parseInt(localStorage.getItem('toon_fah_rainbows') || '0', 10);
     document.getElementById('hug-count').textContent = hugs;
     document.getElementById('rainbow-count').textContent = rainbows;
 
     function sendHug(event) {
       hugs += 1;
-      localStorage.setItem('nithisit_fah_hugs', hugs);
+      localStorage.setItem('toon_fah_hugs', hugs);
       document.getElementById('hug-count').textContent = hugs;
       burst(event, ['🤗', '💙', '🩷', '☁️'], 10);
     }
 
     function sendRainbow(event) {
       rainbows += 1;
-      localStorage.setItem('nithisit_fah_rainbows', rainbows);
+      localStorage.setItem('toon_fah_rainbows', rainbows);
       document.getElementById('rainbow-count').textContent = rainbows;
       burst(event, ['🌈', '✨', '💖', '⭐', '☁️'], 14);
     }
