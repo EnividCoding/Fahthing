@@ -35,7 +35,7 @@
       min-height: 100vh;
       background: linear-gradient(155deg, #ffd6e8 0%, #f5e6ff 35%, #d6ecff 70%, #e0f7ff 100%);
       background-attachment: fixed;
-      padding: 20px 14px 72px;
+      padding: 20px 14px 96px;
       overflow-x: hidden;
       position: relative;
     }
@@ -448,6 +448,55 @@
       transform: scale(1.07);
     }
 
+    /* ปุ่มเพลงลอยมุมขวาล่าง */
+    .music-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid #fff;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #fff;
+      background: linear-gradient(90deg, #ff74a4, #a78bfa, #5da9ff);
+      box-shadow: 0 10px 24px rgba(93, 169, 255, 0.34), 0 4px 12px rgba(255, 111, 161, 0.24);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .music-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .music-btn.playing {
+      animation: musicPulse 2s ease-in-out infinite;
+    }
+
+    .music-icon {
+      display: inline-block;
+      font-size: 1rem;
+    }
+
+    .music-btn.playing .music-icon {
+      animation: spinSlow 3.5s linear infinite;
+    }
+
+    @keyframes musicPulse {
+      0%, 100% { box-shadow: 0 10px 24px rgba(93, 169, 255, 0.34), 0 0 0 0 rgba(255, 116, 164, 0.45); }
+      50% { box-shadow: 0 10px 24px rgba(93, 169, 255, 0.42), 0 0 0 10px rgba(255, 116, 164, 0); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
     .burst-item {
       position: fixed;
       font-size: 1.35rem;
@@ -503,7 +552,7 @@
         </div>
       </div>
 
-      <h1>นิฐิสิทธิ ♡ ฟ้า</h1>
+      <h1>ตูน ♡ ฟ้า</h1>
       <p class="bio-desc">อยู่ด้วยกันเหมือนสายรุ้งหลังฝนตก สดใสไปทุกวันนะ ☁️🌈</p>
 
       <div class="counter-grid" aria-label="เวลาที่คบกัน">
@@ -546,10 +595,10 @@
         </div>
       </div>
 
-      <div class="bday-badge" id="birthday-countdown">
+      <div class="bday-badge" id="birthday-fah">
         🎂 วันเกิดฟ้า: <strong>13 มกราคม</strong>
       </div>
-      <div class="bday-badge" id="birthday-countdown">
+      <div class="bday-badge" id="birthday-toon">
         🎂 วันเกิดตูน: <strong>6 พฤศจิกายน</strong>
       </div>
     </section>
@@ -605,6 +654,13 @@
     </footer>
   </main>
 
+  <!-- ไฟล์เพลงพื้นหลัง -->
+  <audio id="bg-music" src="music/หลงรักเธอจะตายแล้ว Falling Snowman.mp3" loop preload="metadata"></audio>
+  <button id="music-btn" class="music-btn" onclick="toggleMusic(event)" aria-label="เปิดหรือปิดเพลง">
+    <span class="music-icon" id="music-icon">🎵</span>
+    <span id="music-label">เปิดเพลง</span>
+  </button>
+
   <script>
     // 1. สร้างก้อนเมฆและดาววิบวับด้านหลัง
     const sky = document.getElementById('sky-layer');
@@ -647,19 +703,20 @@
     updateCounter();
     setInterval(updateCounter, 1000);
 
-    // 3. นับถอยหลังวันเกิดฟ้า (13 มกราคม)
-    function updateBirthday() {
+    // 3. นับถอยหลังวันเกิดทั้ง 2 คน (ฟ้า 13 ม.ค. / ตูน 6 พ.ย.)
+    function calcBirthday(elementId, monthIndex, day, name, shortDate) {
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      let nextBday = new Date(now.getFullYear(), 0, 13);
-      if (nextBday < today) nextBday = new Date(now.getFullYear() + 1, 0, 13);
+      let nextBday = new Date(now.getFullYear(), monthIndex, day);
+      if (nextBday < today) nextBday = new Date(now.getFullYear() + 1, monthIndex, day);
       const daysLeft = Math.round((nextBday - today) / 86400000);
-      const el = document.getElementById('birthday-countdown');
+      const el = document.getElementById(elementId);
       el.innerHTML = daysLeft === 0
-        ? '🎉 <strong>สุขสันต์วันเกิดนะฟ้า!</strong> มีความสุขมากๆ นะ'
-        : `🎂 อีก <strong>${daysLeft} วัน</strong> ถึงวันเกิดฟ้า (13 ม.ค.)`;
+        ? `🎉 <strong>สุขสันต์วันเกิดนะ${name}!</strong> มีความสุขมากๆ นะ`
+        : `🎂 อีก <strong>${daysLeft} วัน</strong> ถึงวันเกิด${name} (${shortDate})`;
     }
-    updateBirthday();
+    calcBirthday('birthday-fah', 0, 13, 'ฟ้า', '13 ม.ค.');
+    calcBirthday('birthday-toon', 10, 6, 'ตูน', '6 พ.ย.');
 
     // 4. เอฟเฟกต์พุ่งกระจาย
     function burst(event, emojis, count = 10) {
@@ -726,6 +783,30 @@
       localStorage.setItem('nithisit_fah_rainbows', rainbows);
       document.getElementById('rainbow-count').textContent = rainbows;
       burst(event, ['🌈', '✨', '💖', '⭐', '☁️'], 14);
+    }
+
+    // 7. ปุ่มเปิด–ปิดเพลงพื้นหลัง
+    function toggleMusic(event) {
+      const audio = document.getElementById('bg-music');
+      const btn = document.getElementById('music-btn');
+      const icon = document.getElementById('music-icon');
+      const label = document.getElementById('music-label');
+
+      if (audio.paused) {
+        audio.play().then(() => {
+          btn.classList.add('playing');
+          icon.textContent = '🎶';
+          label.textContent = 'ปิดเพลง';
+          burst(event, ['🎵', '🎶', '✨', '🩷'], 8);
+        }).catch(() => {
+          alert('ยังเล่นเพลงไม่ได้ เช็กว่ามีไฟล์ music/หลงรักเธอจะตายแล้ว Falling Snowman.mp3 อยู่ในโปรเจกต์แล้วหรือยังครับ');
+        });
+      } else {
+        audio.pause();
+        btn.classList.remove('playing');
+        icon.textContent = '🎵';
+        label.textContent = 'เปิดเพลง';
+      }
     }
   </script>
 </body>
